@@ -28,3 +28,6 @@ node = "24"
 "~/.profile" = { mode = "track" }
 "~/.ssh/config" = { mode = "track" }
 "~/.yarnrc" = { mode = "track" }
+
+[bootstrap.services.mise-history]
+builtin = "history-watch"
