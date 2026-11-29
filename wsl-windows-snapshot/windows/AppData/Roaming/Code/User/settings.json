@@ -1,0 +1,10 @@
+{
+    "claudeCode.preferredLocation": "panel",
+    "claudeCode.useTerminal": true,
+    "claudeCode.hideOnboarding": true,
+    "intellij.region": "europe",
+    "intellij.dataSharing": "none",
+    "security.allowedUNCHosts": [
+        "wsl.localhost"
+    ]
+}

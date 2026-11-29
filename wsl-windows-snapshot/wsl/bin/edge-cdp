@@ -1,0 +1,17 @@
+#!/bin/bash
+# Launch Windows Edge as a dedicated automation browser for chrome-devtools-mcp.
+#   --remote-debugging-port : the CDP port the MCP server attaches to
+#   --user-data-dir         : own profile, kept OUT of Temp so dev-environment
+#                             logins survive; shares nothing with your
+#                             everyday Edge
+#   --enable-automation     : shows the "controlled by automated test software"
+#                             banner and suppresses session-restore and
+#                             password-manager bubbles. Side effect:
+#                             navigator.webdriver === true.
+# Needs networkingMode=mirrored in .wslconfig so WSL can reach 127.0.0.1:9222.
+exec "/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" \
+  --remote-debugging-port=9222 \
+  --user-data-dir='C:\Users\fradomski\AppData\Local\edge-cdp-profile' \
+  --enable-automation \
+  --no-first-run \
+  "$@"
