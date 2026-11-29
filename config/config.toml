@@ -25,6 +25,7 @@ node = "24"
 "~/.config/opencode/tui.jsonc" = { mode = "track" }
 "~/.config/zed/keymap.json" = { mode = "track" }
 "~/.gitconfig" = { mode = "track" }
+"~/.local/bin/kotlin-lsp-auto" = { mode = "track" }
 "~/.profile" = { mode = "track" }
 "~/.ssh/config" = { mode = "track" }
 "~/.yarnrc" = { mode = "track" }

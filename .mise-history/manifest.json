@@ -92,6 +92,12 @@
       "variants": []
     },
     {
+      "path": "home/.local/bin/kotlin-lsp-auto",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.profile",
       "autosave": true,
       "encrypt": false,

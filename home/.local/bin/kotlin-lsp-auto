@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Launches the newest installed kotlin-lsp and keeps it up to date.
+#
+#   kotlin-lsp-auto [server args]   start the server; at most once a day a
+#                                   background check installs a newer release
+#   kotlin-lsp-auto --update        check and install now, in the foreground
+#
+# Builds live in ~/.local/share/kotlin-lsp/<version>/, "current" points at the
+# active one. kotlin-lsp builds expire about a month after release, so the
+# background check has to run before that happens.
+set -u
+
+ROOT="${KOTLIN_LSP_HOME:-$HOME/.local/share/kotlin-lsp}"
+STAMP="$ROOT/.last-check"
+LOG="$ROOT/update.log"
+CHECK_EVERY_MIN=1440
+
+update() {
+    mkdir -p "$ROOT"
+    exec 9>"$ROOT/.lock"
+    flock -n 9 || return 0
+    touch "$STAMP"
+
+    local version suffix="" url tmp
+    version=$(curl -fsSL --max-time 20 https://api.github.com/repos/Kotlin/kotlin-lsp/releases/latest |
+        sed -n 's#.*"tag_name": *"kotlin-lsp/v\([0-9.]*\)".*#\1#p' | head -n1)
+    [ -n "$version" ] || { echo "$(date -Is) could not read the latest version"; return 1; }
+
+    if [ ! -x "$ROOT/$version/kotlin-server-$version/bin/intellij-server" ]; then
+        case "$(uname -m)" in aarch64 | arm64) suffix="-aarch64" ;; esac
+        url="https://download.jetbrains.com/language-server/kotlin-server/$version/kotlin-server-$version$suffix.tar.gz"
+        tmp=$(mktemp -d "$ROOT/.dl.XXXXXX") || return 1
+        trap 'rm -rf "$tmp"' RETURN
+        echo "$(date -Is) downloading $version"
+        curl -fsSL --max-time 900 -o "$tmp/ks.tar.gz" "$url" || { echo "download failed"; return 1; }
+        curl -fsSL --max-time 30 -o "$tmp/ks.sha256" "$url.sha256" || { echo "checksum download failed"; return 1; }
+        [ "$(cut -d' ' -f1 "$tmp/ks.sha256")" = "$(sha256sum "$tmp/ks.tar.gz" | cut -d' ' -f1)" ] ||
+            { echo "checksum mismatch for $version"; return 1; }
+        mkdir "$tmp/out" && tar -xzf "$tmp/ks.tar.gz" -C "$tmp/out" || { echo "unpack failed"; return 1; }
+        [ -x "$tmp/out/kotlin-server-$version/bin/intellij-server" ] || { echo "unexpected archive layout"; return 1; }
+        rm -rf "${ROOT:?}/$version"
+        mv "$tmp/out" "$ROOT/$version"
+        echo "$(date -Is) installed $version"
+    fi
+
+    local target="$version/kotlin-server-$version"
+    if [ "$(readlink "$ROOT/current" 2>/dev/null)" != "$target" ]; then
+        ln -sfn "$target" "$ROOT/current.new" && mv -T "$ROOT/current.new" "$ROOT/current"
+        echo "$(date -Is) current -> $version"
+    fi
+
+    # Keep the two newest builds: a running server may still use the previous one.
+    find "$ROOT" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*' -printf '%f\n' |
+        sort -V | head -n -2 | while read -r old; do
+            [ "$old" = "$version" ] || { rm -rf "${ROOT:?}/$old"; echo "$(date -Is) removed $old"; }
+        done
+}
+
+if [ "${1:-}" = "--update" ]; then
+    update
+    exit $?
+fi
+
+if [ ! -x "$ROOT/current/bin/intellij-server" ]; then
+    update >>"$LOG" 2>&1
+elif [ -z "$(find "$STAMP" -mmin "-$CHECK_EVERY_MIN" 2>/dev/null)" ]; then
+    setsid "$0" --update >>"$LOG" 2>&1 </dev/null &
+fi
+
+exec "$(readlink -f "$ROOT/current")/bin/intellij-server" "$@"
