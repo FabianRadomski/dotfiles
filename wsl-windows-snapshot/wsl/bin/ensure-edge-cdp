@@ -1,0 +1,18 @@
+#!/bin/bash
+# PreToolUse hook for mcp__chrome-devtools__*.
+# chrome-devtools-mcp connects lazily, at tool-call time, so making sure Edge
+# is listening here is enough - nothing needs to run at session start.
+# Always exits 0: a browser that won't start should surface as the tool's own
+# connection error, not as a blocked tool call.
+PORT=9222
+up() { curl -s --max-time 2 "http://127.0.0.1:$PORT/json/version" >/dev/null 2>&1; }
+
+up && exit 0
+
+nohup "$HOME/bin/edge-cdp" >/dev/null 2>&1 &
+for _ in $(seq 1 25); do
+  up && exit 0
+  sleep 1
+done
+echo '{"systemMessage":"edge-cdp: Edge is not listening on 127.0.0.1:9222"}'
+exit 0

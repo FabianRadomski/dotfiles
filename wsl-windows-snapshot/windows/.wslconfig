@@ -1,0 +1,21 @@
+[wsl2]
+# Sufit pamieci maszyny WSL. Bez tego WSL bierze 50% RAM hosta (~15,8 GB z 31,6 GB).
+# 20 GB zamiast 8 GB: 4+ rownoleglych sesji Claude Code plus serwery WSL dla
+# VSCode/IntelliJ/Zed nie miescily sie w 8 GB. Kernelowy OOM killer ubijal wtedy
+# systemd, co kladlo cala dystrybucje - nowy terminal nie wstawal, dopoki nie
+# zamknelo sie edytora trzymajacego uchwyt. Zostawia ~11 GB dla Windows.
+memory=20GB
+
+# Swap celowo duzy (domyslnie to tylko 25% memory). Nadmiar pamieci laduje
+# w swapie zamiast od razu wywolywac OOM - dostajemy spowolnienie, na ktore
+# da sie zareagowac, zamiast twardego ubicia procesu.
+swap=12GB
+
+# Wspoldzielony stos sieciowy z Windows: localhost w WSL == localhost w Windows.
+# Potrzebne, by WSL siegnal do portu debugowania przegladarki na Windows (CDP).
+networkingMode=mirrored
+
+[experimental]
+# Oddaje wolne strony z powrotem do Windows w tle. Bez tego maszyna WSL
+# zostaje na szczytowym zuzyciu az do restartu - np. po buildzie Gradle.
+autoMemoryReclaim=gradual
