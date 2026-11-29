@@ -19,6 +19,11 @@ or the WSL home (`wsl/`). Work details were removed.
 | `.config/herdr-app/layouts/my-*.json`, `mods/my-*` | my herdr layouts (`my-main` is active) and the mods they use. Herdr regenerates `gpui-kit.d.ts` in each mod, so it is left out. |
 | `.config/herdr-app/shared.json` | only the preference keys (active layout, panels, new-menu agents, sidebar, picker key). The real file also holds app state. |
 | `.claude/settings.json`, `.claude/statusline.ps1` | Claude Code on Windows (status line runs the shared `statusline.sh` via Git Bash) |
+| `AppData/Local/Microsoft/PowerToys/**/settings.json` | PowerToys: which modules are on and their settings. Keyboard remaps moved to `keymap.ahk`. Restore with PowerToys closed. |
+| `AppData/Roaming/Everything/Everything.ini` | Everything search settings |
+| `AppData/Roaming/Vieb/settings` | Vieb (vim-style browser) settings |
+| `AppData/Roaming/JetBrains/IntelliJIdea2026.2/options/*.xml` | IntelliJ: IdeaVim, theme/LAF, colour scheme, editor/console/terminal fonts, advanced settings. Project lists and accounts are left out. |
+| `winget-packages.json` | apps to reinstall (see below) |
 | `.wslconfig` | WSL VM: 20 GB RAM, 12 GB swap, mirrored networking, gradual memory reclaim |
 
 ## wsl/ → inside WSL
@@ -29,6 +34,24 @@ or the WSL home (`wsl/`). Work details were removed.
 | `etc/wsl.conf` | systemd on, default user (`sudo cp` to `/etc/wsl.conf`) |
 
 Also WSL-only, not stored: `~/.aws` and `~/.azure` were symlinks to `/mnt/c/Users/<you>/.aws` and `.azure`.
+
+## Rebuilding the rest
+
+- **Apps:** `winget import -i winget-packages.json --accept-package-agreements`.
+  That's yasb, Claude, AutoHotkey, Docker Desktop, Git, Vieb, JetBrains Toolbox, Logseq,
+  VS Code, WSL, Windows Terminal, Arc, Vial, Zed, Zen, GlazeWM, jq and Everything.
+  Not in winget: PowerToys and herdr-app/herdr-core.
+- **Fonts (per-user):** JetBrainsMono Nerd Font (+ Propo), 0xProto Nerd Font (Mono, Propo), Ubuntu Mono.
+- **User PATH additions:** `%USERPROFILE%\.local\bin`, JetBrains Toolbox `scripts`, `C:\Program Files\YASB`,
+  `C:\Program Files\Git\usr\bin`, PowerToys `bin` + `DSCModules`, herdr-app, herdr-core, Docker Desktop `resources\bin`.
+- **VS Code extensions:** `vscodevim.vim`, `ms-vscode-remote.remote-wsl`.
+- **IntelliJ plugins:** IdeaVim, IdeaVim-EasyMotion, ideavim-quickscope, Which-Key, AceJump,
+  One Dark theme, Claude Code, Protocol Buffers, Swagger, Vue.js.
+- **Vial keyboard:** the keymap lives on the keyboard itself. Export a `.vil` from Vial if you want a file copy.
+
+Deliberately not kept: browser profiles (Zen had no custom CSS or mods; Arc/Edge sync via their accounts),
+Logseq (only the Demo graph), Docker settings (defaults), herdr/gpui caches,
+and corporate software (ESET, Teams, Outlook, TeamViewer Host).
 
 ## On a future Windows machine
 
