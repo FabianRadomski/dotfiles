@@ -15,7 +15,9 @@ or the WSL home (`wsl/`). Work details were removed.
 | `AppData/Roaming/Zed/settings.json` | Zed (vim mode, Ayu, JetBrainsMono Nerd Font) |
 | `AppData/Roaming/JetBrains/IntelliJIdea2026.2/{keymaps,codestyles}` | IntelliJ keymap + code style |
 | `.ideavimrc` | IdeaVim (works on Linux too) |
-| `.config/herdr-app/{settings,keys}.json` | herdr desktop app |
+| `.config/herdr-app/{settings,keys}.json` | herdr desktop app: settings, keybindings |
+| `.config/herdr-app/layouts/my-*.json`, `mods/my-*` | my herdr layouts (`my-main` is active) and the mods they use. Herdr regenerates `gpui-kit.d.ts` in each mod, so it is left out. |
+| `.config/herdr-app/shared.json` | only the preference keys (active layout, panels, new-menu agents, sidebar, picker key). The real file also holds app state. |
 | `.claude/settings.json`, `.claude/statusline.ps1` | Claude Code on Windows (status line runs the shared `statusline.sh` via Git Bash) |
 | `.wslconfig` | WSL VM: 20 GB RAM, 12 GB swap, mirrored networking, gradual memory reclaim |
 
