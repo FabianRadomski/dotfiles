@@ -1,0 +1,5 @@
+[user]
+	name = Fabian Radomski
+	# email is per machine: put `[user] email = ...` in ~/.gitconfig.local (not committed)
+[include]
+	path = ~/.gitconfig.local

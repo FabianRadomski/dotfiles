@@ -1,0 +1,30 @@
+[tools]
+gh = "latest"
+"github:anomalyco/opencode" = "latest"
+glab = "latest"
+gradle = "latest"
+herdr = "latest"
+java = "temurin-21"
+kotlin = { version = "latest", asset_pattern = "kotlin-compiler-*.zip", bin_path = "kotlinc/bin" }
+neovim = "latest"
+node = "24"
+
+[dotfiles]
+"~/.bash_profile" = { mode = "track" }
+"~/.bashrc" = { mode = "track" }
+"~/.claude/keybindings.json" = { mode = "track" }
+"~/.claude/settings.json" = { mode = "track" }
+"~/.claude/statusline.sh" = { mode = "track" }
+"~/.config/gh/config.yml" = { mode = "track" }
+"~/.config/herdr/config.toml" = { mode = "track" }
+"~/.config/mise" = { mode = "track" }
+"~/.config/oh-my-posh/clean-detailed.omp.json" = { mode = "track" }
+"~/.config/opencode/cli.json" = { mode = "track" }
+"~/.config/opencode/opencode.jsonc" = { mode = "track" }
+"~/.config/opencode/package.json" = { mode = "track" }
+"~/.config/opencode/tui.jsonc" = { mode = "track" }
+"~/.config/zed/keymap.json" = { mode = "track" }
+"~/.gitconfig" = { mode = "track" }
+"~/.profile" = { mode = "track" }
+"~/.ssh/config" = { mode = "track" }
+"~/.yarnrc" = { mode = "track" }
